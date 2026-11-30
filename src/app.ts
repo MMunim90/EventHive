@@ -1,0 +1,24 @@
+import type { Application, Request, Response } from "express";
+import express from 'express';
+import sendResponse from "./utils/sendResponse";
+
+const app: Application = express();
+
+app.use(express.json());
+app.use(express.text());
+app.use(express.urlencoded({extended: true}));
+
+
+// app.use("/api/v1/auth", );
+// app.use("/api/v1/booking", );
+// app.use("/api/v1/event", );
+
+app.get("/", (req: Request, res: Response) => {
+    sendResponse(res, {
+        statusCode: 200,
+        success: true,
+        message: "This is root route",
+    });
+});
+
+export default app;
