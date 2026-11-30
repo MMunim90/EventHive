@@ -1,6 +1,7 @@
 import type { Application, Request, Response } from "express";
 import express from 'express';
 import sendResponse from "./utils/sendResponse";
+import globalErrorHandler from "./middleware/error.middleware";
 
 const app: Application = express();
 
@@ -20,5 +21,8 @@ app.get("/", (req: Request, res: Response) => {
         message: "This is root route",
     });
 });
+
+// global error handling middleware
+app.use(globalErrorHandler);
 
 export default app;
