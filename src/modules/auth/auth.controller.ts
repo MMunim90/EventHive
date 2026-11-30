@@ -1,15 +1,18 @@
 import type { Request, Response } from "express";
 import sendResponse from "../../utils/sendResponse";
+import { authService } from "./auth.service";
 
 const signup = async (req: Request, res: Response) => {
   try {
-    const result = "#";
+    const result = await authService.createUserIntoDB(req.body);
+
+    // console.log(result);
 
     sendResponse(res, {
       statusCode: 200,
       success: true,
       message: "User created successfully!",
-    //   data: result.rows[0],
+      data: result,
     });
   } catch (error: any) {
     sendResponse(res, {
@@ -20,3 +23,8 @@ const signup = async (req: Request, res: Response) => {
     });
   }
 };
+
+
+export const authController = {
+    signup,
+}

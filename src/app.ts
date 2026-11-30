@@ -2,6 +2,7 @@ import type { Application, Request, Response } from "express";
 import express from 'express';
 import sendResponse from "./utils/sendResponse";
 import globalErrorHandler from "./middleware/error.middleware";
+import { authRoute } from "./modules/auth/auth.route";
 
 const app: Application = express();
 
@@ -10,7 +11,7 @@ app.use(express.text());
 app.use(express.urlencoded({extended: true}));
 
 
-// app.use("/api/v1/auth", );
+app.use("/api/v1/auth", authRoute);
 // app.use("/api/v1/booking", );
 // app.use("/api/v1/event", );
 
