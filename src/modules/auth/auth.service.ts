@@ -55,8 +55,10 @@ const loginUserIntoDB = async (payload: IAuth) => {
   });
 
   delete currentUser.password;
+  delete currentUser.created_at;
+  delete currentUser.updated_at;
 
-  return { accessToken, user: currentUser };
+  return { token: accessToken, user: currentUser };
 };
 
 export const authService = {

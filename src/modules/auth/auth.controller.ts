@@ -9,14 +9,14 @@ const signup = async (req: Request, res: Response) => {
     sendResponse(res, {
       statusCode: 200,
       success: true,
-      message: "User created successfully!",
+      message: "User registered successfully!",
       data: result.rows[0],
     });
   } catch (error: any) {
     sendResponse(res, {
       statusCode: 409,
       success: false,
-      message: error?.message,
+      message: "Email already registered",
       error: error,
     });
   }
@@ -30,14 +30,14 @@ const loginUser = async (req: Request, res: Response) => {
     sendResponse(res, {
       statusCode: 200,
       success: true,
-      message: "User login successfully",
+      message: "Login successful",
       data: result,
     })
   } catch (error: any) {
     sendResponse(res, {
       statusCode: 401,
       success: false,
-      message: error?.message,
+      message: "Invalid email or password",
       error: error,
     });
   }
