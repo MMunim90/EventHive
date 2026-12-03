@@ -6,14 +6,33 @@ const signup = async (req: Request, res: Response) => {
   try {
     const result = await authService.createUserIntoDB(req.body);
 
-    // console.log(result);
-
     sendResponse(res, {
       statusCode: 200,
       success: true,
       message: "User created successfully!",
-      data: result,
+      data: result.rows[0],
     });
+  } catch (error: any) {
+    sendResponse(res, {
+      statusCode: 500,
+      success: false,
+      message: error?.message,
+      error: error,
+    });
+  }
+};
+
+
+const loginUser = async (req: Request, res: Response) => {
+  try {
+    const result = await authService.loginUserIntoDB(req.body);
+    
+    sendResponse(res, {
+      statusCode: 200,
+      success: true,
+      message: "User login successfully",
+      data: result,
+    })
   } catch (error: any) {
     sendResponse(res, {
       statusCode: 500,
@@ -27,4 +46,5 @@ const signup = async (req: Request, res: Response) => {
 
 export const authController = {
     signup,
+    loginUser,
 }
