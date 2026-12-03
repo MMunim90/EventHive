@@ -43,14 +43,16 @@ const loginUserIntoDB = async (payload: IAuth) => {
     role: currentUser.role,
   };
 
-  console.log(jwtPayload);
+  // console.log(jwtPayload);
 
   const SECRET_KEY = config.secret_key;
-  
-  console.log(config.secret_key);
+  const EXPIRES_IN = config.expires_in;
 
-  const accessToken = jwt.sign(jwtPayload, SECRET_KEY, { expiresIn: "1d" });
+  // console.log(EXPIRES_IN);
 
+  const accessToken = jwt.sign(jwtPayload, SECRET_KEY, {
+    expiresIn: EXPIRES_IN,
+  });
 
   delete currentUser.password;
 
