@@ -1,0 +1,66 @@
+import type { Request, Response } from "express";
+import { bookingService } from "./booking.service";
+import sendResponse from "../../utils/sendResponse";
+
+const bookTicket = async (req: Request, res: Response) => {
+  try {
+    const attendee_id = req.user?.id;
+
+    const event = await bookingService.getEvent(req.body);
+
+    if (event.rowCount === 0) {
+      return sendResponse(res, {
+        statusCode: 404,
+        success: false,
+        message: "Event not found",
+      });
+    }
+
+    let { id, available_seats, price, organizer_id } = event.rows[0];
+
+    if (req.body.tickets_booked > available_seats) {
+      return sendResponse(res, {
+        statusCode: 400,
+        success: false,
+        message: "Insufficient seats",
+      });
+    }
+
+    if (attendee_id === organizer_id) {
+      return sendResponse(res, {
+        statusCode: 403,
+        success: false,
+        message: "Organizer booking own event.",
+      });
+    }
+
+    const total_price = req.body.tickets_booked * price;
+    available_seats = available_seats - req.body.tickets_booked;
+
+    const result = await bookingService.bookEventTicket(
+      attendee_id,
+      total_price,
+      req.body,
+    );
+
+    await bookingService.updateAvailableSeats(id as string, available_seats as number);
+
+    sendResponse(res, {
+      statusCode: 200,
+      success: true,
+      message: "Tickets booked successfully.",
+      data: result.rows[0],
+    });
+  } catch (error: any) {
+    sendResponse(res, {
+      statusCode: 400,
+      success: false,
+      message: "Invalid id",
+      error: error,
+    });
+  }
+};
+
+export const bookingController = {
+  bookTicket,
+};

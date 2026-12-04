@@ -6,7 +6,7 @@ const createEventsIntoDB = async(payload: IEvent, organizer_id: number) => {
     const {total_seats} = payload;
     let available_seats = total_seats;
 
-    const event = await eventRepository.createEventQuery(payload, available_seats, organizer_id);
+    const event = await eventRepository.createEventQuery(payload, available_seats as number, organizer_id);
 
     return event;
 }
