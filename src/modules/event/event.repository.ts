@@ -84,8 +84,42 @@ const getSingleEventQuery = async (id: string) => {
   return getQuery;
 };
 
+const updateEventQuery = async (id: string, payload: Partial<IEvent>) => {
+  const { title, description, category, date, location, total_seats, price } =
+    payload;
+
+  const updateQuery = await pool.query(
+    `
+      UPDATE events 
+      SET
+      title = COALESCE($1, title),
+      description = COALESCE($2, description),
+      category = COALESCE($3, category),
+      date = COALESCE($4, date),
+      location = COALESCE($5, location),
+      total_seats = COALESCE($6, total_seats),
+      price = COALESCE($7, price),
+      updated_at = NOW()
+      WHERE id=$8 RETURNING *
+    `,
+    [
+      title ?? null,
+      description ?? null,
+      category ?? null,
+      date ?? null,
+      location ?? null,
+      total_seats ?? null,
+      price ?? null,
+      id,
+    ],
+  );
+
+  return updateQuery;
+};
+
 export const eventRepository = {
   createEventQuery,
   getEventQuery,
   getSingleEventQuery,
+  updateEventQuery,
 };

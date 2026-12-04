@@ -81,8 +81,38 @@ const getSingleEvent = async (req: Request, res: Response) => {
   }
 };
 
+const updateEvent = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const result = await eventService.updateEventOnDB(id as string, req.body);
+
+    if (result.rowCount === 0) {
+      return sendResponse(res, {
+        statusCode: 404,
+        success: false,
+        message: "Event not found",
+      });
+    }
+
+    sendResponse(res, {
+      statusCode: 200,
+      success: true,
+      message: "Event updated successfully.",
+      data: result.rows[0],
+    });
+  } catch (error: any) {
+    sendResponse(res, {
+      statusCode: 400,
+      success: false,
+      message: "Invalid id",
+      error: error,
+    });
+  }
+};
+
 export const eventController = {
   createEvent,
   getAllEvents,
   getSingleEvent,
+  updateEvent,
 };

@@ -23,8 +23,15 @@ const getSingleEventsFromDB = async(id:string) => {
     return result;
 }
 
+const updateEventOnDB = async(id: string, payload: Partial<IEvent>) => {
+    const result = await eventRepository.updateEventQuery(id, payload);
+
+    return result;
+}
+
 export const eventService = {
     createEventsIntoDB,
     getEventsFromDB,
     getSingleEventsFromDB,
+    updateEventOnDB,
 }
