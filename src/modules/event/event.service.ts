@@ -17,7 +17,14 @@ const getEventsFromDB = async(query: IQuery) => {
     return result;
 }
 
+const getSingleEventsFromDB = async(id:string) => {
+    const result = await eventRepository.getSingleEventQuery(id);
+
+    return result;
+}
+
 export const eventService = {
     createEventsIntoDB,
     getEventsFromDB,
+    getSingleEventsFromDB,
 }

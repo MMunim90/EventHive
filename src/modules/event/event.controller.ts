@@ -6,7 +6,10 @@ import type { IQuery } from "./event.interface";
 const createEvent = async (req: Request, res: Response) => {
   try {
     const organizer_id = req.user?.id;
-    const result = await eventService.createEventsIntoDB(req.body, organizer_id);
+    const result = await eventService.createEventsIntoDB(
+      req.body,
+      organizer_id,
+    );
 
     sendResponse(res, {
       statusCode: 201,
@@ -24,11 +27,11 @@ const createEvent = async (req: Request, res: Response) => {
   }
 };
 
-const getAllEvents = async(req: Request, res: Response) => {
+const getAllEvents = async (req: Request, res: Response) => {
   try {
     const query = req.query as IQuery;
 
-    const result = await eventService.getEventsFromDB(query)
+    const result = await eventService.getEventsFromDB(query);
 
     // console.log(result);
 
@@ -48,7 +51,38 @@ const getAllEvents = async(req: Request, res: Response) => {
   }
 };
 
+const getSingleEvent = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+
+    const result = await eventService.getSingleEventsFromDB(id as string);
+
+    if (result.rowCount === 0) {
+      return sendResponse(res, {
+        statusCode: 404,
+        success: false,
+        message: "Event not found",
+      });
+    }
+
+    sendResponse(res, {
+      statusCode: 200,
+      success: true,
+      message: "Events retrieved successfully",
+      data: result.rows[0],
+    });
+  } catch (error: any) {
+    sendResponse(res, {
+      statusCode: 400,
+      success: false,
+      message: "Invalid id",
+      error: error,
+    });
+  }
+};
+
 export const eventController = {
-    createEvent,
-    getAllEvents,
-}
+  createEvent,
+  getAllEvents,
+  getSingleEvent,
+};

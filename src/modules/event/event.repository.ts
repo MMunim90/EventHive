@@ -50,7 +50,19 @@ const getEventQuery = async (query: IQuery) => {
   }
 };
 
+const getSingleEventQuery = async (id: string) => {
+  const getQuery = await pool.query(
+    `
+      SELECT events.id, events.title, events.description, events.category, events.date, events.location, events.total_seats, events.available_seats, events.price, events.organizer_id, JSON_BUILD_OBJECT('id', users.id, 'name', users.name, 'email', users.email) AS organizer, events.created_at, events.updated_at FROM events JOIN users ON events.organizer_id=users.id WHERE events.id=$1
+    `,
+    [id],
+  );
+
+  return getQuery;
+};
+
 export const eventRepository = {
   createEventQuery,
   getEventQuery,
+  getSingleEventQuery,
 };
