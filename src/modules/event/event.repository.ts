@@ -11,7 +11,8 @@ const createEventQuery = async (
 
   const eventQuery = await pool.query(
     `
-            INSERT INTO events (title, description, category, date, location, total_seats, available_seats, price, organizer_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING *
+            INSERT INTO events (title, description, category, date, location, total_seats, available_seats, price, organizer_id) 
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING *
         `,
     [
       title,
@@ -33,7 +34,9 @@ const getEventQuery = async (query: IQuery) => {
   if (query) {
     const searchQuery = await pool.query(
       `
-      SELECT * FROM events WHERE title ILIKE $1 OR description ILIKE $1 ORDER BY created_at DESC
+      SELECT * FROM events 
+      WHERE title ILIKE $1 OR description ILIKE $1 
+      ORDER BY created_at DESC
     `,
       [`%${query.search ?? ""}%`],
     );
@@ -42,7 +45,8 @@ const getEventQuery = async (query: IQuery) => {
   } else {
     const searchQuery = await pool.query(
       `
-      SELECT * FROM events ORDER BY created_at DESC
+      SELECT * FROM events 
+      ORDER BY created_at DESC
     `,
     );
 
@@ -53,7 +57,26 @@ const getEventQuery = async (query: IQuery) => {
 const getSingleEventQuery = async (id: string) => {
   const getQuery = await pool.query(
     `
-      SELECT events.id, events.title, events.description, events.category, events.date, events.location, events.total_seats, events.available_seats, events.price, events.organizer_id, JSON_BUILD_OBJECT('id', users.id, 'name', users.name, 'email', users.email) AS organizer, events.created_at, events.updated_at FROM events JOIN users ON events.organizer_id=users.id WHERE events.id=$1
+      SELECT events.id, 
+             events.title, 
+             events.description, 
+             events.category, 
+             events.date, 
+             events.location, 
+             events.total_seats, 
+             events.available_seats, 
+             events.price, 
+             events.organizer_id, 
+
+             JSON_BUILD_OBJECT('id', users.id, 'name', users.name, 'email', users.email) AS organizer, 
+             
+             events.created_at, 
+             events.updated_at 
+             
+             FROM events 
+             JOIN users ON events.organizer_id=users.id 
+             
+             WHERE events.id=$1
     `,
     [id],
   );
