@@ -143,6 +143,21 @@ const deleteEvent = async (req: Request, res: Response) => {
       });
     }
 
+    const bookedEvent = await eventService.getBookingsFromDB();
+
+    for (let e in bookedEvent.rows) {
+      if (
+        Number(bookedEvent.rows[e].event_id) === Number(id) &&
+        bookedEvent.rows[e].status === "confirmed"
+      ) {
+        return sendResponse(res, {
+          statusCode: 400,
+          success: false,
+          message: "Event has confirmed bookings.",
+        });
+      }
+    }
+
     const result = await eventService.deleteEventFromDB(id as string);
 
     sendResponse(res, {

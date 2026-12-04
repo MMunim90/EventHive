@@ -32,6 +32,12 @@ const updateEventOnDB = async(id: string, payload: Partial<IEvent>) => {
     return result;
 }
 
+const getBookingsFromDB = async() => {
+    const result = await eventRepository.getBookingsQuery();
+
+    return result;
+}
+
 const deleteEventFromDB = async(id: string) => {
     const result = await eventRepository.deleteEventQuery(id);
 
@@ -43,5 +49,6 @@ export const eventService = {
     getEventsFromDB,
     getSingleEventsFromDB,
     updateEventOnDB,
+    getBookingsFromDB,
     deleteEventFromDB,
 }

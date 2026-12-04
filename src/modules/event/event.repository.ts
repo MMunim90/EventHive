@@ -123,6 +123,15 @@ const updateEventQuery = async (
   return updateQuery;
 };
 
+const getBookingsQuery = async () => {
+  const bookingQuery = await pool.query(`
+      SELECT event_id, status 
+      FROM bookings
+    `)
+
+  return bookingQuery;
+}
+
 const deleteEventQuery = async (id: string) => {
   const deleteQuery = await pool.query(
     `
@@ -139,5 +148,6 @@ export const eventRepository = {
   getEventQuery,
   getSingleEventQuery,
   updateEventQuery,
+  getBookingsQuery,
   deleteEventQuery,
 };
