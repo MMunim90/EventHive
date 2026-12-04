@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import { eventService } from "./event.service";
 import sendResponse from "../../utils/sendResponse";
+import type { IQuery } from "./event.interface";
 
 const createEvent = async (req: Request, res: Response) => {
   try {
@@ -23,6 +24,31 @@ const createEvent = async (req: Request, res: Response) => {
   }
 };
 
+const getAllEvents = async(req: Request, res: Response) => {
+  try {
+    const query = req.query as IQuery;
+
+    const result = await eventService.getEventsFromDB(query)
+
+    // console.log(result);
+
+    sendResponse(res, {
+      statusCode: 200,
+      success: true,
+      message: "Events retrieved successfully",
+      data: result.rows,
+    });
+  } catch (error: any) {
+    sendResponse(res, {
+      statusCode: 500,
+      success: false,
+      message: error?.message,
+      error: error,
+    });
+  }
+};
+
 export const eventController = {
     createEvent,
+    getAllEvents,
 }

@@ -1,4 +1,4 @@
-import type { IEvent } from "./event.interface";
+import type { IEvent, IQuery } from "./event.interface";
 import { eventRepository } from "./event.repository";
 
 const createEventsIntoDB = async(payload: IEvent, organizer_id: number) => {
@@ -8,11 +8,16 @@ const createEventsIntoDB = async(payload: IEvent, organizer_id: number) => {
 
     const event = await eventRepository.createEventQuery(payload, available_seats, organizer_id);
 
-    const currentEvent = event.rows[0];
-
     return event;
+}
+
+const getEventsFromDB = async(query: IQuery) => {
+    const result = await eventRepository.getEventQuery(query);
+
+    return result;
 }
 
 export const eventService = {
     createEventsIntoDB,
+    getEventsFromDB,
 }

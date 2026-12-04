@@ -7,3 +7,7 @@ export interface IEvent {
     total_seats: number;
     price: number;
 }
+
+export interface IQuery {
+    search?: string;
+}
