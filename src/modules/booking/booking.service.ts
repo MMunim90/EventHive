@@ -22,8 +22,15 @@ const updateAvailableSeats = async(id: string, available_seats: number) => {
     return result;
 }
 
+const getUserAllBookings = async(user_id: string) => {
+    const result = await bookingRepository.getUserBookingQuery(user_id);
+
+    return result;
+}
+
 export const bookingService = {
     getEvent,
     bookEventTicket,
     updateAvailableSeats,
+    getUserAllBookings,
 }

@@ -43,7 +43,10 @@ const bookTicket = async (req: Request, res: Response) => {
       req.body,
     );
 
-    await bookingService.updateAvailableSeats(id as string, available_seats as number);
+    await bookingService.updateAvailableSeats(
+      id as string,
+      available_seats as number,
+    );
 
     sendResponse(res, {
       statusCode: 200,
@@ -61,6 +64,28 @@ const bookTicket = async (req: Request, res: Response) => {
   }
 };
 
+const getUserBookings = async (req: Request, res: Response) => {
+  try {
+    const user_id = req.user?.id;
+    const result = await bookingService.getUserAllBookings(user_id);
+
+    sendResponse(res, {
+      statusCode: 200,
+      success: true,
+      message: "Bookings retrieved successfully.",
+      data: result.rows,
+    });
+  } catch (error: any) {
+    sendResponse(res, {
+      statusCode: 400,
+      success: false,
+      message: error?.message,
+      error: error,
+    });
+  }
+};
+
 export const bookingController = {
   bookTicket,
+  getUserBookings,
 };

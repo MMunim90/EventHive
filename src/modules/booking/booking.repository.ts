@@ -46,8 +46,30 @@ const updateAvailableSeatsQuery = async (id: string, available_seats: number) =>
   return availableSeats;
 };
 
+const getUserBookingQuery = async (user_id: string) => {
+    const getBookTicket = await pool.query(`
+            SELECT bookings.id, 
+
+                   JSON_BUILD_OBJECT('id', events.id, 'title', events.title, 'date', events.date, 'location', events.location) AS event,
+                   
+                   bookings.tickets_booked, 
+                   bookings.total_price, 
+                   bookings.status, 
+                   bookings.created_at
+
+                   FROM bookings
+                   JOIN events ON bookings.event_id=events.id
+                   WHERE attendee_id=$1
+                   ORDER BY created_at DESC
+
+        `, [user_id],)
+
+    return getBookTicket;
+}
+
 export const bookingRepository = {
   getEventQuery,
   bookEventTicketQuery,
   updateAvailableSeatsQuery,
+  getUserBookingQuery,
 };
