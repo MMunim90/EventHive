@@ -7,7 +7,7 @@ const signup = async (req: Request, res: Response) => {
     const result = await authService.createUserIntoDB(req.body);
 
     sendResponse(res, {
-      statusCode: 200,
+      statusCode: 201,
       success: true,
       message: "User registered successfully!",
       data: result.rows[0],

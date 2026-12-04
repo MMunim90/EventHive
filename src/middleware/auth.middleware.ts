@@ -12,10 +12,10 @@ const auth = (...roles: Role[]) => {
       // console.log(token);
 
       if (!token) {
-        sendResponse(res, {
+        return sendResponse(res, {
           statusCode: 401,
           success: false,
-          message: "Unauthorized access.",
+          message: "Missing/Invalid token.",
         });
       }
 
@@ -32,7 +32,7 @@ const auth = (...roles: Role[]) => {
       );
 
       if (user.rowCount === 0){
-         sendResponse(res, {
+         return sendResponse(res, {
           statusCode: 404,
           success: false,
           message: "User not found.",
@@ -40,10 +40,10 @@ const auth = (...roles: Role[]) => {
       }
 
       if(roles.length > 0 && !roles.includes(user.rows[0].role)) {
-        sendResponse(res, {
-          statusCode: 401,
+        return sendResponse(res, {
+          statusCode: 403,
           success: false,
-          message: "Unauthorized access.",
+          message: "Caller is not an organizer",
         });
       }
 
