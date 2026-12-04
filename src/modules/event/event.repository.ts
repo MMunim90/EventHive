@@ -123,9 +123,21 @@ const updateEventQuery = async (
   return updateQuery;
 };
 
+const deleteEventQuery = async (id: string) => {
+  const deleteQuery = await pool.query(
+    `
+      DELETE FROM events WHERE id=$1
+    `,
+    [id],
+  );
+
+  return deleteQuery;
+};
+
 export const eventRepository = {
   createEventQuery,
   getEventQuery,
   getSingleEventQuery,
   updateEventQuery,
+  deleteEventQuery,
 };

@@ -83,9 +83,8 @@ const getSingleEvent = async (req: Request, res: Response) => {
 
 const updateEvent = async (req: Request, res: Response) => {
   try {
-
     const { id } = req.params;
-    
+
     const event = await eventService.getSingleEventsFromDB(id as string);
 
     if (event.rowCount === 0) {
@@ -96,7 +95,7 @@ const updateEvent = async (req: Request, res: Response) => {
       });
     }
 
-    if(event.rows[0].organizer_id !== req.user?.id){
+    if (event.rows[0].organizer_id !== req.user?.id) {
       return sendResponse(res, {
         statusCode: 403,
         success: false,
@@ -122,9 +121,50 @@ const updateEvent = async (req: Request, res: Response) => {
   }
 };
 
+const deleteEvent = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+
+    const event = await eventService.getSingleEventsFromDB(id as string);
+
+    if (event.rowCount === 0) {
+      return sendResponse(res, {
+        statusCode: 404,
+        success: false,
+        message: "Event not found",
+      });
+    }
+
+    if (event.rows[0].organizer_id !== req.user?.id) {
+      return sendResponse(res, {
+        statusCode: 403,
+        success: false,
+        message: "Not the owner",
+      });
+    }
+
+    const result = await eventService.deleteEventFromDB(id as string);
+
+    sendResponse(res, {
+      statusCode: 200,
+      success: true,
+      message: "Event deleted successfully.",
+      data: result.oid,
+    });
+  } catch (error: any) {
+    sendResponse(res, {
+      statusCode: 400,
+      success: false,
+      message: "Invalid id",
+      error: error,
+    });
+  }
+};
+
 export const eventController = {
   createEvent,
   getAllEvents,
   getSingleEvent,
   updateEvent,
+  deleteEvent,
 };

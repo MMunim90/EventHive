@@ -32,9 +32,16 @@ const updateEventOnDB = async(id: string, payload: Partial<IEvent>) => {
     return result;
 }
 
+const deleteEventFromDB = async(id: string) => {
+    const result = await eventRepository.deleteEventQuery(id);
+
+    return result;
+}
+
 export const eventService = {
     createEventsIntoDB,
     getEventsFromDB,
     getSingleEventsFromDB,
     updateEventOnDB,
+    deleteEventFromDB,
 }
