@@ -84,7 +84,11 @@ const getSingleEventQuery = async (id: string) => {
   return getQuery;
 };
 
-const updateEventQuery = async (id: string, payload: Partial<IEvent>) => {
+const updateEventQuery = async (
+  id: string,
+  available_seats: number,
+  payload: Partial<IEvent>,
+) => {
   const { title, description, category, date, location, total_seats, price } =
     payload;
 
@@ -98,9 +102,10 @@ const updateEventQuery = async (id: string, payload: Partial<IEvent>) => {
       date = COALESCE($4, date),
       location = COALESCE($5, location),
       total_seats = COALESCE($6, total_seats),
-      price = COALESCE($7, price),
+      available_seats = $7,
+      price = COALESCE($8, price),
       updated_at = NOW()
-      WHERE id=$8 RETURNING *
+      WHERE id=$9 RETURNING *
     `,
     [
       title ?? null,
@@ -109,6 +114,7 @@ const updateEventQuery = async (id: string, payload: Partial<IEvent>) => {
       date ?? null,
       location ?? null,
       total_seats ?? null,
+      available_seats,
       price ?? null,
       id,
     ],

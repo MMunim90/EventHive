@@ -83,16 +83,28 @@ const getSingleEvent = async (req: Request, res: Response) => {
 
 const updateEvent = async (req: Request, res: Response) => {
   try {
-    const { id } = req.params;
-    const result = await eventService.updateEventOnDB(id as string, req.body);
 
-    if (result.rowCount === 0) {
+    const { id } = req.params;
+    
+    const event = await eventService.getSingleEventsFromDB(id as string);
+
+    if (event.rowCount === 0) {
       return sendResponse(res, {
         statusCode: 404,
         success: false,
         message: "Event not found",
       });
     }
+
+    if(event.rows[0].organizer_id !== req.user?.id){
+      return sendResponse(res, {
+        statusCode: 403,
+        success: false,
+        message: "Not the owner",
+      });
+    }
+
+    const result = await eventService.updateEventOnDB(id as string, req.body);
 
     sendResponse(res, {
       statusCode: 200,
