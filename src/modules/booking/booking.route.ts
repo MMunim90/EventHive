@@ -9,4 +9,6 @@ router.post("/", auth(USER_ROLE.organizer, USER_ROLE.attendee), bookingControlle
 
 router.get("/", auth(USER_ROLE.organizer, USER_ROLE.attendee), bookingController.getUserBookings);
 
+router.patch("/:id/cancel", auth(USER_ROLE.organizer, USER_ROLE.attendee), bookingController.cancelBooking);
+
 export const bookingRoute = router;

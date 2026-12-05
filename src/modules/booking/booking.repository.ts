@@ -1,15 +1,14 @@
 import { pool } from "../../config/db";
 import type { IBooking } from "./booking.interface";
 
-const getEventQuery = async (payload: IBooking) => {
-  const { event_id } = payload;
+const getEventQuery = async (id: number) => {
 
   const event = await pool.query(
     `
             SELECT * FROM events
             WHERE id=$1
         `,
-    [event_id],
+    [id],
   );
 
   return event;
@@ -33,7 +32,10 @@ const bookEventTicketQuery = async (
   return bookQuery;
 };
 
-const updateAvailableSeatsQuery = async (id: string, available_seats: number) => {
+const updateAvailableSeatsQuery = async (
+  id: string,
+  available_seats: number,
+) => {
   const availableSeats = await pool.query(
     `
             UPDATE events
@@ -47,7 +49,8 @@ const updateAvailableSeatsQuery = async (id: string, available_seats: number) =>
 };
 
 const getUserBookingQuery = async (user_id: string) => {
-    const getBookTicket = await pool.query(`
+  const getBookTicket = await pool.query(
+    `
             SELECT bookings.id, 
 
                    JSON_BUILD_OBJECT('id', events.id, 'title', events.title, 'date', events.date, 'location', events.location) AS event,
@@ -62,14 +65,45 @@ const getUserBookingQuery = async (user_id: string) => {
                    WHERE attendee_id=$1
                    ORDER BY created_at DESC
 
-        `, [user_id],)
+        `,
+    [user_id],
+  );
 
-    return getBookTicket;
-}
+  return getBookTicket;
+};
+
+const getCancelBookingQuery = async (id: string) => {
+  const getBooking = await pool.query(
+    `
+      SELECT * 
+      FROM bookings
+      WHERE id=$1
+    `,
+    [id],
+  );
+
+  return getBooking;
+};
+
+const cancelBookingQuery = async (status: string, id: string) => {
+  const cancelBook = await pool.query(
+    `
+      UPDATE bookings
+      SET status=$1
+      WHERE id=$2
+      RETURNING *
+    `,
+    [status, id],
+  );
+
+  return cancelBook;
+};
 
 export const bookingRepository = {
   getEventQuery,
   bookEventTicketQuery,
   updateAvailableSeatsQuery,
   getUserBookingQuery,
+  getCancelBookingQuery,
+  cancelBookingQuery,
 };
