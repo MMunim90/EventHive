@@ -6,6 +6,14 @@ const bookTicket = async (req: Request, res: Response) => {
   try {
     const attendee_id = req.user?.id;
 
+    if(req.body.tickets_booked <= 0){
+      return sendResponse(res, {
+        statusCode: 400,
+        success: false,
+        message: "Must be book at least 1 ticket.",
+      });
+    }
+
     const event = await bookingService.getEvent(req.body.event_id as number);
 
     if (event.rowCount === 0) {
@@ -30,7 +38,18 @@ const bookTicket = async (req: Request, res: Response) => {
       return sendResponse(res, {
         statusCode: 403,
         success: false,
-        message: "Organizer booking own event.",
+        message: "Organizer cannot book their own events.",
+      });
+    }
+
+    const eventDate = new Date(event.rows[0].date);
+    const today = new Date();
+
+    if(eventDate < today){
+      return sendResponse(res, {
+        statusCode: 400,
+        success: false,
+        message: "Cannot book ticket. Event date has already passed.",
       });
     }
 

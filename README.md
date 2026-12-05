@@ -10,10 +10,10 @@ The project follows a modular, layered architecture to keep the codebase maintai
 
 | Resource | Link |
 |---|---|
-| GitHub Repository | [Add GitHub Repository URL](#) |
-| Live API | [Add Deployment URL](#) |
-| API Documentation | [Add API Documentation URL](#) |
-| Technical Interview Video | [Add Video Link](#) |
+| GitHub Repository | [GitHub Repository URL](https://github.com/MMunim90/EventHive) |
+| Live API | [Deployment URL](#) |
+| API Documentation | [API Documentation URL](https://github.com/MMunim90/EventHive) |
+| Technical Interview Video | [Video Link](#) |
 
 ---
 
@@ -97,18 +97,21 @@ src/
     │   ├── auth.route.ts
     │   ├── auth.controller.ts
     │   ├── auth.service.ts
+    |   ├── auth.interface.ts
     │   └── auth.repository.ts
     │
     ├── event/
     │   ├── event.route.ts
     │   ├── event.controller.ts
     │   ├── event.service.ts
+    |   ├── event.interface.ts
     │   └── event.repository.ts
     │
     └── booking/
         ├── booking.route.ts
         ├── booking.controller.ts
         ├── booking.service.ts
+        ├── booking.interface.ts
         └── booking.repository.ts
 ```
 
@@ -249,7 +252,7 @@ npm install
 Create a `.env` file in the root directory.
 
 ```env
-PORT=5000
+PORT=8000
 
 DATABASE_URL=your_postgresql_connection_string
 
@@ -261,7 +264,7 @@ JWT_EXPIRES_IN=7d
 You can use the following `.env.example` template:
 
 ```env
-PORT=5000
+PORT=8000
 DATABASE_URL=
 JWT_SECRET=
 JWT_EXPIRES_IN=7d
@@ -292,7 +295,7 @@ npm start
 **Base URL:**
 
 ```text
-http://localhost:5000/api/v1
+http://localhost:8000/api/v1
 ```
 
 ### 🔐 Authentication Endpoints
@@ -457,8 +460,8 @@ The backend is intended to be deployed using a cloud hosting provider, with Post
 
 | Service | Provider | Link |
 |---|---|---|
-| Backend Hosting | Render / Railway / Vercel | [Add Deployment URL](#) |
-| Database Hosting | NeonDB / Supabase / Aiven | [Add Database Provider Link](#) |
+| Backend Hosting | Vercel | [Deployment URL](#) |
+| Database Hosting | NeonDB | [Database Provider Link](#) |
 
 ---
 
@@ -466,7 +469,7 @@ The backend is intended to be deployed using a cloud hosting provider, with Post
 
 This project includes a technical interview video covering selected backend development concepts.
 
-**Video Link:** [Add Google Drive or YouTube Link](#)
+**Video Link:** [Google Drive Link](#)
 
 ---
 
@@ -474,20 +477,12 @@ This project includes a technical interview video covering selected backend deve
 
 **MD. Shahan Al Munim**
 
-- GitHub: [Add GitHub Profile](#)
-- LinkedIn: [Add LinkedIn Profile](#)
-- Portfolio: [Add Portfolio URL](#)
-
----
-
-## ⭐ Support
-
-If you find this project interesting, consider giving the repository a star ⭐.
-
-Your support and feedback are always appreciated!
+- GitHub: [GitHub Profile](https://github.com/MMunim90)
+- LinkedIn: [LinkedIn Profile](https://www.linkedin.com/in/m-munim/)
+- Portfolio: [Portfolio URL](https://mmunim.netlify.app/)
 
 ---
 
 <p align="center">
-  <b>Built with ❤️ using TypeScript, Express.js & PostgreSQL</b>
+  <b>Built with ❤️ by MMunim</b>
 </p>
