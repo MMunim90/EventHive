@@ -11,7 +11,7 @@ The project follows a modular, layered architecture to keep the codebase maintai
 | Resource | Link |
 |---|---|
 | GitHub Repository | [GitHub Repository URL](https://github.com/MMunim90/EventHive) |
-| Live API | [Deployment URL](#) |
+| Live API | [Deployment URL](https://event-hive-blush.vercel.app/) |
 | API Documentation | [API Documentation URL](https://github.com/MMunim90/EventHive) |
 | Technical Interview Video | [Video Link](#) |
 
@@ -460,8 +460,8 @@ The backend is intended to be deployed using a cloud hosting provider, with Post
 
 | Service | Provider | Link |
 |---|---|---|
-| Backend Hosting | Vercel | [Deployment URL](#) |
-| Database Hosting | NeonDB | [Database Provider Link](#) |
+| Backend Hosting | Vercel | [Deployment URL](https://event-hive-blush.vercel.app/) |
+| Database Hosting | NeonDB |  |
 
 ---
 
