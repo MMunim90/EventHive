@@ -4,6 +4,15 @@ import { authService } from "./auth.service";
 
 const signup = async (req: Request, res: Response) => {
   try {
+
+    if (req.body.role !== "organizer" && req.body.role !== "attendee") {
+      return sendResponse(res, {
+        statusCode: 400,
+        success: false,
+        message: "Invalid role. Only 'attendee' and 'organizer' are accepted.",
+      });
+    }
+
     const result = await authService.createUserIntoDB(req.body);
 
     sendResponse(res, {
@@ -22,17 +31,16 @@ const signup = async (req: Request, res: Response) => {
   }
 };
 
-
 const loginUser = async (req: Request, res: Response) => {
   try {
     const result = await authService.loginUserIntoDB(req.body);
-    
+
     sendResponse(res, {
       statusCode: 200,
       success: true,
       message: "Login successful",
       data: result,
-    })
+    });
   } catch (error: any) {
     sendResponse(res, {
       statusCode: 401,
@@ -43,8 +51,7 @@ const loginUser = async (req: Request, res: Response) => {
   }
 };
 
-
 export const authController = {
-    signup,
-    loginUser,
-}
+  signup,
+  loginUser,
+};
