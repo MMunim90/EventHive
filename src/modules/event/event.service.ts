@@ -24,10 +24,17 @@ const getSingleEventsFromDB = async(id: string) => {
 }
 
 const updateEventOnDB = async(id: string, payload: Partial<IEvent>) => {
+    const event = await eventService.getSingleEventsFromDB(id as string);
+
     const {total_seats} = payload;
-    let available_seats = total_seats;
     
-    const result = await eventRepository.updateEventQuery(id, available_seats as number, payload);
+    if(total_seats){
+      let sold = event.rows[0].total_seats - event.rows[0].available_seats;
+
+      event.rows[0].available_seats = total_seats - sold;
+    }
+    
+    const result = await eventRepository.updateEventQuery(id, event.rows[0].available_seats as number, payload);
 
     return result;
 }

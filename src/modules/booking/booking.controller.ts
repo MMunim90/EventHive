@@ -47,7 +47,7 @@ const bookTicket = async (req: Request, res: Response) => {
 
     if(eventDate < today){
       return sendResponse(res, {
-        statusCode: 400,
+        statusCode: 401,
         success: false,
         message: "Cannot book ticket. Event date has already passed.",
       });

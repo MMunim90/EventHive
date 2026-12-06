@@ -85,6 +85,14 @@ const updateEvent = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
 
+    if(Object.keys(req.body).length === 0){
+      return sendResponse(res, {
+        statusCode: 400,
+        success: false,
+        message: "Request cannot be empty. At least one field required",
+      });
+    }
+
     const event = await eventService.getSingleEventsFromDB(id as string);
 
     if (event.rowCount === 0) {
@@ -99,7 +107,7 @@ const updateEvent = async (req: Request, res: Response) => {
       return sendResponse(res, {
         statusCode: 403,
         success: false,
-        message: "Not the owner",
+        message: "You are not the owner of this event.",
       });
     }
 
@@ -153,7 +161,7 @@ const deleteEvent = async (req: Request, res: Response) => {
         return sendResponse(res, {
           statusCode: 400,
           success: false,
-          message: "Event has confirmed bookings.",
+          message: "Event has confirmed bookings. You cannot delete it.",
         });
       }
     }
