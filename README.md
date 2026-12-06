@@ -13,7 +13,7 @@ The project follows a modular, layered architecture to keep the codebase maintai
 | GitHub Repository | [GitHub Repository URL](https://github.com/MMunim90/EventHive) |
 | Live API | [Deployment URL](https://event-hive-blush.vercel.app/) |
 | API Documentation | [API Documentation URL](https://github.com/MMunim90/EventHive) |
-| Technical Interview Video | [Video Link](#) |
+| Technical Interview Video | [Video Link](https://drive.google.com/drive/folders/1cmjVZiITLZSwgdVHB2HtoS5YGA-q977z) |
 
 ---
 
@@ -469,7 +469,7 @@ The backend is intended to be deployed using a cloud hosting provider, with Post
 
 This project includes a technical interview video covering selected backend development concepts.
 
-**Video Link:** [Google Drive Link](#)
+**Video Link:** [Google Drive Link](https://drive.google.com/drive/folders/1cmjVZiITLZSwgdVHB2HtoS5YGA-q977z)
 
 ---
 
